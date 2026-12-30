@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
+// Date of this build (each deploy), shown as "Last updated" in the footer.
+const lastUpdated = new Date().toLocaleDateString("en-US", {
+  timeZone: "America/Los_Angeles",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_LAST_UPDATED: lastUpdated },
   async headers() {
     return [
       {
