@@ -42,7 +42,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="footer-nav" aria-label="Footer">
               <NavLinks />
             </nav>
-            <span>Made for players. Runs in your browser.</span>
+            <span>
+              Made for players. Runs in your browser.
+              {process.env.NEXT_PUBLIC_LAST_UPDATED && (
+                <> · Last updated {process.env.NEXT_PUBLIC_LAST_UPDATED}</>
+              )}
+            </span>
           </div>
         </footer>
       </body>
